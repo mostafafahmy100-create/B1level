@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>B1 — Mr Mostafa Nasar Learning</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700;9..144,900&family=Figtree:wght@400;500;600;700;800&family=Cairo:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --parchment:#FBF3DF;
+    --parchment-deep:#F3E8CA;
+    --ink:#1E2A3C;
+    --sky:#2E97D4;
+    --sky-deep:#1E6FA6;
+    --coral:#FF6F59;
+    --coral-deep:#E5503B;
+    --gold:#C9972B;
+    --green-ok:#3F9142;
+    --red-no:#C43B3B;
+    --paper-line: rgba(30,42,60,0.08);
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:
+      repeating-linear-gradient(180deg, transparent 0 38px, var(--paper-line) 38px 39px),
+      var(--parchment);
+    color:var(--ink);
+    font-family:'Figtree', sans-serif;
+    min-height:100vh;
+  }
+  .ar{ font-family:'Cairo', sans-serif; direction:rtl; }
+  h1,h2,h3,.display{ font-family:'Fraunces', serif; }
+
+  header.cover{
+    background:linear-gradient(135deg, var(--sky-deep), var(--sky) 60%, var(--coral));
+    padding:22px 16px 60px; position:relative; overflow:hidden;
+  }
+  header.cover::after{
+    content:""; position:absolute; inset:0;
+    background-image: radial-gradient(circle at 12% 20%, rgba(255,255,255,0.14) 0, transparent 40%),
+                       radial-gradient(circle at 85% 75%, rgba(255,255,255,0.10) 0, transparent 45%);
+  }
+  .cover-inner{ position:relative; z-index:1; max-width:1080px; margin:0 auto;
+    display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; }
+  .brand{ display:flex; align-items:center; gap:14px; color:#fff; }
+  .brand .stamp-logo{ width:56px; height:56px; border-radius:50%; border:3px solid rgba(255,255,255,0.85);
+    display:flex; align-items:center; justify-content:center; font-size:26px; background:rgba(255,255,255,0.12); transform:rotate(-8deg); }
+  .brand-text .eyebrow{ letter-spacing:.14em; text-transform:uppercase; font-size:12px; opacity:.85; font-weight:700;}
+  .brand-text h1{ margin:2px 0 0; font-size:26px; font-weight:700; line-height:1.1;}
+  .brand-text .ar{ font-size:14px; opacity:.9; margin-top:2px;}
+  .passport-meta{ color:#fff; text-align:right; font-size:13px; opacity:.9; }
+  .passport-meta b{ display:block; font-size:22px; font-family:'Fraunces',serif; }
+
+  nav.tabs{ max-width:1080px; margin:-40px auto 0; padding:0 16px; position:relative; z-index:2; }
+  .tabs-scroll{ display:flex; gap:10px; overflow-x:auto; padding:10px 4px 18px; scrollbar-width:none; }
+  .tabs-scroll::-webkit-scrollbar{ display:none; }
+  .tab-btn{ flex:0 0 auto; background:#fff; border:2px solid var(--parchment-deep); border-radius:16px; padding:10px 14px;
+    display:flex; align-items:center; gap:8px; cursor:pointer; font-weight:700; font-size:13.5px; color:var(--ink);
+    box-shadow:0 4px 10px rgba(30,42,60,0.10); transition:transform .15s ease, box-shadow .15s ease, border-color .15s ease; white-space:nowrap; }
+  .tab-btn:hover{ transform:translateY(-2px); box-shadow:0 8px 16px rgba(30,42,60,0.16); }
+  .tab-btn.active{ border-color:var(--coral); background:linear-gradient(180deg,#fff,#FFF3EF); }
+  .tab-icon{ font-size:18px; }
+  .tab-stamp{ width:18px; height:18px; border-radius:50%; background:var(--green-ok); color:#fff; font-size:11px;
+    display:flex; align-items:center; justify-content:center; font-weight:800; flex:0 0 auto; }
+
+  main{ max-width:880px; margin:0 auto; padding:8px 16px 80px; }
+
+  .home-card{ background:#fff; border-radius:22px; padding:28px 24px; box-shadow:0 10px 30px rgba(30,42,60,0.10); border:1px solid var(--parchment-deep); }
+  .home-card h2{ font-size:26px; margin:0 0 6px; }
+  .home-card p.lead{ margin:0 0 20px; color:#45536b; line-height:1.6; }
+  .stamp-grid{ display:grid; grid-template-columns:repeat(auto-fill,minmax(140px,1fr)); gap:14px; margin-top:8px; }
+  .stamp-slot{ border:2px dashed #cbb98a; border-radius:16px; padding:16px 10px; text-align:center;
+    background:repeating-linear-gradient(135deg, transparent 0 8px, rgba(201,151,43,0.05) 8px 16px); transition:all .2s ease; cursor:pointer; }
+  .stamp-slot:hover{ border-color:var(--sky); }
+  .stamp-slot.done{ border-style:solid; border-color:var(--green-ok); background:#F1FBF1; }
+  .stamp-slot .ic{ font-size:28px; display:block; margin-bottom:6px; }
+  .stamp-slot .lbl{ font-weight:700; font-size:12.5px; }
+  .stamp-slot .score{ font-size:11px; color:var(--green-ok); font-weight:700; margin-top:4px;}
+
+  .unit{ background:#fff; border-radius:22px; padding:26px 24px 30px; box-shadow:0 10px 30px rgba(30,42,60,0.10); border:1px solid var(--parchment-deep); }
+  .unit-head{ display:flex; align-items:flex-start; gap:14px; margin-bottom:16px; }
+  .unit-head .badge{ width:46px; height:46px; border-radius:50%; background:linear-gradient(135deg,var(--sky),var(--sky-deep));
+    display:flex; align-items:center; justify-content:center; font-size:22px; color:#fff; flex:0 0 auto; }
+  .unit-head.conv .badge{ background:linear-gradient(135deg,var(--coral),var(--coral-deep)); }
+  .unit-head h2{ margin:0; font-size:22px; }
+  .unit-head .kicker{ text-transform:uppercase; letter-spacing:.1em; font-size:11.5px; font-weight:800; color:var(--sky-deep); }
+  .unit-head.conv .kicker{ color:var(--coral-deep); }
+  .unit-head .ar-title{ font-size:13.5px; color:#5b6b84; margin-top:2px; }
+
+  .hint-bar{ display:flex; align-items:center; gap:8px; background:#EFF7FC; border:1px solid #d9edf9;
+    padding:8px 12px; border-radius:12px; font-size:13px; color:#2b5a78; margin-bottom:16px; }
+
+  .passage{ font-size:16.5px; line-height:1.9; }
+  .passage p{ margin:0 0 14px; }
+  .vocab-word{ color:var(--coral-deep); font-weight:700; border-bottom:2px dotted var(--coral-deep); cursor:pointer; padding:0 1px; position:relative; }
+  .vocab-word:hover{ background:#FFF1EE; border-radius:4px; }
+  .vocab-word.playing{ background:#FFE1DA; }
+
+  .line{ margin:0 0 14px; display:flex; gap:10px; }
+  .line .speaker{ font-weight:800; color:var(--sky-deep); flex:0 0 auto; min-width:64px; }
+
+  .popup{ position:fixed; z-index:50; background:var(--ink); color:#fff; padding:10px 14px; border-radius:12px; font-size:13.5px;
+    max-width:240px; box-shadow:0 8px 20px rgba(0,0,0,0.25); display:none; pointer-events:none; }
+  .popup .en{ font-weight:700; margin-bottom:2px; }
+  .popup .ar{ font-size:14px; color:#FFE1B8; }
+  .popup:after{ content:""; position:absolute; bottom:-6px; left:20px; width:12px; height:12px; background:var(--ink); transform:rotate(45deg); }
+
+  .section-title{ font-family:'Fraunces',serif; font-size:18px; margin:26px 0 10px; display:flex; align-items:center; gap:8px;}
+  .section-title .dot{ width:8px; height:8px; border-radius:50%; background:var(--gold); }
+
+  .vocab-list{ display:grid; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); gap:10px; }
+  .vocab-chip{ background:var(--parchment); border:1px solid var(--parchment-deep); border-radius:12px; padding:10px 12px; cursor:pointer; transition:transform .12s ease; }
+  .vocab-chip:hover{ transform:translateY(-2px); }
+  .vocab-chip .w{ font-weight:800; color:var(--sky-deep); }
+  .vocab-chip .a{ font-size:13.5px; color:#5b6b84; margin-top:2px; }
+
+  .quiz{ margin-top:8px; }
+  .q-item{ background:var(--parchment); border:1px solid var(--parchment-deep); border-radius:14px; padding:14px 16px; margin-bottom:12px; }
+  .q-item .q-text{ font-weight:700; margin-bottom:10px; }
+  .opt{ display:flex; align-items:center; gap:8px; padding:7px 10px; border-radius:10px; cursor:pointer; margin-bottom:4px; }
+  .opt:hover{ background:#fff; }
+  .opt input{ accent-color:var(--sky-deep); }
+  .opt.correct{ background:#E6F6E6; font-weight:700; }
+  .opt.wrong{ background:#FBE6E4; text-decoration:line-through; }
+
+  .check-btn{ background:linear-gradient(135deg,var(--coral),var(--coral-deep)); color:#fff; border:none; padding:12px 22px;
+    border-radius:14px; font-weight:800; font-size:15px; cursor:pointer; box-shadow:0 6px 14px rgba(229,80,59,0.35); margin-top:8px; }
+  .check-btn:hover{ filter:brightness(1.05); }
+  .result-banner{ margin-top:14px; padding:14px 16px; border-radius:14px; font-weight:800; display:none; align-items:center; gap:10px; }
+  .result-banner.show{ display:flex; }
+  .result-banner.good{ background:#E6F6E6; color:var(--green-ok); }
+  .result-banner.mid{ background:#FFF3D9; color:var(--gold); }
+  .result-banner.low{ background:#FBE6E4; color:var(--red-no); }
+
+  .nav-footer{ display:flex; justify-content:space-between; margin-top:22px; }
+  .foot-btn{ background:#fff; border:2px solid var(--parchment-deep); border-radius:12px; padding:10px 16px; font-weight:700; cursor:pointer; color:var(--ink); }
+  .foot-btn:hover{ border-color:var(--sky); }
+
+  /* video box */
+  .video-box{ background:var(--parchment); border:1px solid var(--parchment-deep); border-radius:16px; padding:16px; margin-top:10px; }
+  .video-frame-wrap{ position:relative; width:100%; padding-top:56.25%; border-radius:12px; overflow:hidden; background:#0c1b2a; }
+  .video-frame-wrap iframe{ position:absolute; inset:0; width:100%; height:100%; border:0; }
+  .video-empty{ display:flex; flex-direction:column; align-items:center; justify-content:center; height:220px; color:#7a8aa3; text-align:center; gap:8px; }
+  .video-empty .ic{ font-size:34px; }
+  .video-controls{ display:flex; gap:8px; margin-top:12px; flex-wrap:wrap; }
+  .video-controls input{ flex:1 1 220px; padding:10px 12px; border-radius:10px; border:1px solid var(--parchment-deep); font-size:13.5px; }
+  .video-controls button{ background:var(--sky-deep); color:#fff; border:none; padding:10px 16px; border-radius:10px; font-weight:700; cursor:pointer; }
+  .video-controls button:hover{ filter:brightness(1.08); }
+  .video-controls a.searchlink{ align-self:center; font-size:12.5px; color:var(--sky-deep); text-decoration:none; font-weight:700; }
+  .video-controls a.searchlink:hover{ text-decoration:underline; }
+  .video-note{ font-size:11.5px; color:#8a97ab; margin-top:6px; }
+
+  /* smart assistant */
+  .assist-tool{ background:var(--parchment); border:1px solid var(--parchment-deep); border-radius:14px; padding:14px 16px; margin-bottom:18px; }
+  .assist-tool label{ font-weight:800; font-size:13.5px; display:block; margin-bottom:8px; }
+  .assist-tool .row{ display:flex; gap:8px; }
+  .assist-tool input{ flex:1; padding:10px 12px; border-radius:10px; border:1px solid var(--parchment-deep); font-size:14px; }
+  .assist-tool button{ background:var(--sky-deep); color:#fff; border:none; padding:10px 16px; border-radius:10px; font-weight:700; cursor:pointer; white-space:nowrap; }
+  .assist-tool button:hover{ filter:brightness(1.08); }
+
+  .chat-window{ background:#fff; border:1px solid var(--parchment-deep); border-radius:16px; padding:16px; min-height:220px; max-height:420px; overflow-y:auto; display:flex; flex-direction:column; gap:10px; }
+  .bubble{ max-width:82%; padding:10px 14px; border-radius:14px; font-size:14.5px; line-height:1.55; }
+  .bubble.user{ align-self:flex-end; background:linear-gradient(135deg,var(--coral),var(--coral-deep)); color:#fff; border-bottom-right-radius:4px; }
+  .bubble.assistant{ align-self:flex-start; background:var(--parchment); color:var(--ink); border-bottom-left-radius:4px; }
+  .bubble.assistant.loading{ color:#8a97ab; font-style:italic; }
+  .chat-empty{ color:#8a97ab; text-align:center; margin:auto; font-size:13.5px; }
+  .chat-input-row{ display:flex; gap:8px; margin-top:12px; }
+  .chat-input-row input{ flex:1; padding:12px 14px; border-radius:12px; border:1px solid var(--parchment-deep); font-size:14.5px; }
+  .chat-input-row button{ background:linear-gradient(135deg,var(--coral),var(--coral-deep)); color:#fff; border:none; padding:12px 20px; border-radius:12px; font-weight:800; cursor:pointer; }
+  .chat-input-row button:hover{ filter:brightness(1.05); }
+  .chat-suggestions{ display:flex; gap:8px; flex-wrap:wrap; margin:10px 0 16px; }
+  .chat-suggestions button{ background:#fff; border:1px solid var(--parchment-deep); border-radius:20px; padding:7px 14px; font-size:12.5px; font-weight:700; cursor:pointer; color:var(--sky-deep); }
+  .chat-suggestions button:hover{ border-color:var(--sky); background:#EFF7FC; }
+
+  footer.sign{ text-align:center; padding:26px 16px 40px; color:#7a8aa3; font-size:12.5px; }
+
+  @media (max-width:600px){
+    .brand-text h1{ font-size:21px; }
+    .unit{ padding:20px 16px 24px; }
+    .line{ flex-direction:column; gap:2px; }
+    .line .speaker{ min-width:auto; }
+  }
+</style>
+</head>
+<body>
+
+<header class="cover">
+  <div class="cover-inner">
+    <div class="brand">
+      <div class="stamp-logo">🌍</div>
+      <div class="brand-text">
+        <div class="eyebrow">World Class Lesson · B1</div>
+        <h1>Mr Mostafa Nasar Learning</h1>
+        <div class="ar">رحلتك حول العالم لتعلّم الإنجليزية — مستوى B1</div>
+      </div>
+    </div>
+    <div class="passport-meta">
+      Passport progress
+      <b id="progressCount">0 / 8</b>
+    </div>
+  </div>
+</header>
+
+<nav class="tabs">
+  <div class="tabs-scroll" id="tabsScroll"></div>
+</nav>
+
+<main id="mainArea"></main>
+
+<div class="popup" id="popup">
+  <div class="en" id="popupEn"></div>
+  <div class="ar" id="popupAr"></div>
+</div>
+
+<footer class="sign">
+  B1 · Mr Mostafa Nasar Learning &nbsp;|&nbsp; <span class="ar">اضغط على أي كلمة ملوّنة لسماع نطقها ومعناها بالعربية</span>
+</footer>
+
+<script>
+/* ================= HELPERS ================= */
+function md(text){
+  return text.replace(/\[\[([^\|]+)\|([^\]]+)\]\]/g, function(m, w, a){
+    return '<span class="vocab-word" data-en="'+w+'" data-ar="'+a+'">'+w+'</span>';
+  });
+}
+function extractYouTubeId(input){
+  if(!input) return null;
+  input = input.trim();
+  if(/^[a-zA-Z0-9_-]{11}$/.test(input)) return input;
+  const patterns = [
+    /(?:youtube\.com\/watch\?v=)([a-zA-Z0-9_-]{11})/,
+    /(?:youtu\.be\/)([a-zA-Z0-9_-]{11})/,
+    /(?:youtube\.com\/embed\/)([a-zA-Z0-9_-]{11})/,
+    /(?:youtube\.com\/shorts\/)([a-zA-Z0-9_-]{11})/
+  ];
+  for(const p of patterns){ const m = input.match(p); if(m) return m[1]; }
+  return null;
+}
+
+/* ================= DATA ================= */
+const UNITS = [
+{
+  id:'r1', type:'reading', icon:'💻', kicker:'Reading 1', title:'Working From Home',
+  arTitle:'العمل من المنزل',
+  paragraphs:[
+    "Many people now work from home instead of going to an office. This can be very [[flexible|مرن]], because people can start work at different times and take breaks when they need to. Some workers say they feel less [[tired|متعب]] because they do not spend time travelling every day.",
+    "But working from home is not always easy. It can be [[difficult|صعب]] to talk to colleagues, and some people miss working [[together|معًا]] in the same room. Video calls are useful, but they are not the same as a real conversation.",
+    "Today, many companies use [[modern|حديث]] technology to help people work from anywhere. In the future, more workers may choose to work partly at home and partly in the office."
+  ],
+  vocab:[['flexible','مرن'],['tired','متعب'],['difficult','صعب'],['together','معًا'],['modern','حديث']],
+  video:{ id:null, note:"Add a short video about remote work or daily routines here." },
+  questions:[
+    {q:"Why do some people like working from home?", opts:["It is very boring","It can be flexible","It is always difficult","It costs more money"], c:1},
+    {q:"Why do some workers feel less tired?", opts:["They sleep all day","They do not travel every day","They work at night","They never work"], c:1},
+    {q:"What is difficult about working from home?", opts:["Talking to colleagues","Using a computer","Waking up early","Wearing office clothes"], c:0},
+    {q:"What do many companies use to help people work from anywhere?", opts:["Old telephones","Modern technology","Paper letters","Nothing special"], c:1},
+    {q:"What might happen in the future, according to the text?", opts:["Nobody will work from home","More people may work partly at home and partly at the office","All offices will close forever","People will stop using computers"], c:1}
+  ]
+},
+{
+  id:'r2', type:'reading', icon:'🌿', kicker:'Reading 2', title:'Taking Care of Our Planet',
+  arTitle:'الاعتناء بكوكبنا',
+  paragraphs:[
+    "Our planet has a big problem: [[pollution|تلوث]]. Cars, factories, and rubbish make the air and water dirty. This is bad for people, animals, and [[nature|الطبيعة]] all around the world.",
+    "One simple way to help is to [[recycle|يعيد التدوير]] paper, glass, and [[plastic|بلاستيك]] instead of throwing them away. Many families now use fewer plastic bags and choose reusable bottles instead.",
+    "It is important for everyone to [[protect|يحمي]] the environment. Small actions, like planting trees or walking instead of driving, can really help. If everyone does a little, together we can make a big difference for the future."
+  ],
+  vocab:[['pollution','تلوث'],['nature','الطبيعة'],['recycle','يعيد التدوير'],['plastic','بلاستيك'],['protect','يحمي']],
+  video:{ id:null, note:"Add a short video about recycling or protecting the environment here." },
+  questions:[
+    {q:"What is described as a big problem for our planet?", opts:["Music","Pollution","Sport","Cooking"], c:1},
+    {q:"What makes the air and water dirty?", opts:["Trees and flowers","Cars, factories, and rubbish","Clean water","Fresh food"], c:1},
+    {q:"What is one simple way to help the planet?", opts:["Buy more plastic bags","Recycle paper, glass, and plastic","Cut down more trees","Drive more often"], c:1},
+    {q:"What do many families use instead of plastic bags?", opts:["Paper bags only","Reusable bottles","Nothing at all","More plastic bags"], c:1},
+    {q:"What can planting trees or walking help to do?", opts:["Protect the environment","Make more pollution","Make cars faster","Increase rubbish"], c:0}
+  ]
+},
+{
+  id:'r3', type:'reading', icon:'🧳', kicker:'Reading 3', title:'Visiting a New Country',
+  arTitle:'زيارة بلد جديد',
+  paragraphs:[
+    "Travelling to a new country is a wonderful [[adventure|مغامرة]]. Before you leave, remember to check your [[passport|جواز السفر]] and buy your plane ticket early.",
+    "When you arrive, it is exciting to learn about a different [[culture|ثقافة]]. You can try new food, listen to new music, and meet friendly people. A local [[guide|مرشد سياحي]] can show you the best places to visit and explain the history of the city.",
+    "Before going home, many tourists like to buy a small [[souvenir|تذكار]] to remember their trip. It could be a postcard, a small toy, or something made by local artists. These little gifts help us remember happy memories for many years."
+  ],
+  vocab:[['adventure','مغامرة'],['passport','جواز السفر'],['culture','ثقافة'],['guide','مرشد سياحي'],['souvenir','تذكار']],
+  video:{ id:null, note:"Add a short travel vlog or city tour video here." },
+  questions:[
+    {q:"What should you check before you leave for a trip?", opts:["Your passport","Your shoes","Your umbrella","Your phone case"], c:0},
+    {q:"What is exciting about visiting a new country?", opts:["Staying at home","Learning about a different culture","Doing homework","Watching TV"], c:1},
+    {q:"What can a local guide do?", opts:["Cook your food","Show you the best places and explain the history","Fly the plane","Clean your hotel room"], c:1},
+    {q:"What do many tourists buy before going home?", opts:["A new passport","A small souvenir","A new house","A car"], c:1},
+    {q:"Why do people keep souvenirs?", opts:["To sell them immediately","To remember happy memories","To throw them away","To give to strangers"], c:1}
+  ]
+},
+{
+  id:'r4', type:'reading', icon:'📱', kicker:'Reading 4', title:'Smartphones in Our Life',
+  arTitle:'الهواتف الذكية في حياتنا',
+  paragraphs:[
+    "Smartphones are very [[useful|مفيد]] in our daily life. We use them to send a [[message|رسالة]] to friends, take photos, and find information quickly.",
+    "One reason phones are so popular is that they are very [[convenient|مريح وعملي]]. You can check the weather, listen to music, and pay for things, all from one small [[screen|شاشة]].",
+    "However, smartphones also have problems. If the [[battery|بطارية]] is low, we cannot use the phone at all. Also, some people spend too much time looking at their phones instead of talking to family and friends. It is important to use phones in a healthy way."
+  ],
+  vocab:[['useful','مفيد'],['message','رسالة'],['convenient','مريح وعملي'],['screen','شاشة'],['battery','بطارية']],
+  video:{ id:null, note:"Add a short video about smartphones or technology here." },
+  questions:[
+    {q:"What do we use smartphones for, according to the text?", opts:["Only making phone calls","Sending messages, taking photos, and finding information","Cooking food","Cleaning the house"], c:1},
+    {q:"Why are smartphones so popular?", opts:["They are very heavy","They are very convenient","They are very expensive","They never break"], c:1},
+    {q:"What can you do from one small screen?", opts:["Check the weather and pay for things","Only make calls","Only send letters","Only watch television"], c:0},
+    {q:"What happens if the battery is low?", opts:["The phone works better","We cannot use the phone at all","The phone becomes faster","Nothing changes"], c:1},
+    {q:"What does the text say is important?", opts:["Using phones all day and night","Using phones in a healthy way","Never using a phone","Buying a new phone every week"], c:1}
+  ]
+},
+{
+  id:'c1', type:'conversation', icon:'☕', kicker:'Conversation 1', title:'Ordering Food at a Café',
+  arTitle:'الطلب في مقهى',
+  lines:[
+    ["Waiter","Good morning! Here is the [[menu|قائمة الطعام]]. Would you like something to drink first?"],
+    ["Sara","Yes, please. Could I have a cup of tea?"],
+    ["Waiter","Of course. Are you ready to [[order|يطلب]] your food, or do you need more time?"],
+    ["Sara","I think I'm ready. What do you recommend?"],
+    ["Waiter","The chicken sandwich is very [[delicious|لذيذ]] and popular with our customers."],
+    ["Sara","That sounds great. I'll have the chicken sandwich, please."],
+    ["Waiter","No problem. Anything else?"],
+    ["Sara","No, that's all, thank you. Could I have the [[bill|الفاتورة]] when I finish?"],
+    ["Waiter","Of course. Just call me when you are ready. Enjoy your meal!"]
+  ],
+  vocab:[['menu','قائمة الطعام'],['order','يطلب'],['delicious','لذيذ'],['bill','الفاتورة'],['waiter','نادل']],
+  video:{ id:null, note:"Add a short café or restaurant conversation video here." },
+  questions:[
+    {q:"What does Sara order to drink?", opts:["Coffee","Tea","Juice","Water"], c:1},
+    {q:"What does the waiter recommend?", opts:["The fish soup","The chicken sandwich","The pasta","The salad"], c:1},
+    {q:"How does the waiter describe the chicken sandwich?", opts:["Boring","Delicious","Expensive","Cold"], c:1},
+    {q:"What does Sara ask for at the end?", opts:["More tea","The bill","A new menu","Another sandwich"], c:1},
+    {q:"When should Sara call the waiter?", opts:["Right now","When she is ready for the bill","Never","Before she orders"], c:1}
+  ]
+},
+{
+  id:'c2', type:'conversation', icon:'🗺️', kicker:'Conversation 2', title:'Asking for Directions',
+  arTitle:'السؤال عن الاتجاهات',
+  lines:[
+    ["Tourist","Excuse me, could you help me? I'm looking for the museum."],
+    ["Local","Of course. Go [[straight|مباشرة]] down this street, and then [[turn|ينعطف]] left at the traffic lights."],
+    ["Tourist","Turn left at the traffic lights. What comes next?"],
+    ["Local","After that, the museum is on the [[corner|الزاوية]], next to the big bookshop."],
+    ["Tourist","Is it far from here?"],
+    ["Local","No, it's quite [[nearby|قريب]]. It should only take about five minutes on foot."],
+    ["Tourist","That's great, thank you so much!"],
+    ["Local","You're welcome. You can also check a [[map|خريطة]] on your phone if you get lost."]
+  ],
+  vocab:[['straight','مباشرة'],['turn','ينعطف'],['corner','الزاوية'],['nearby','قريب'],['map','خريطة']],
+  video:{ id:'gBqRolE6Q_g', note:"BBC Learning English — 6 Minute English: asking for directions." },
+  questions:[
+    {q:"What is the tourist looking for?", opts:["A restaurant","The museum","A hotel","A train station"], c:1},
+    {q:"Where should the tourist turn left?", opts:["At the bookshop","At the traffic lights","At the museum","At the park"], c:1},
+    {q:"Where exactly is the museum?", opts:["Next to the traffic lights","On the corner, next to the bookshop","Inside the bookshop","Far outside the city"], c:1},
+    {q:"How long will it take to walk there?", opts:["About five minutes","About one hour","About two days","It's impossible to walk"], c:0},
+    {q:"What can the tourist use if they get lost?", opts:["A newspaper","A map on their phone","A bicycle","Nothing"], c:1}
+  ]
+},
+{
+  id:'c3', type:'conversation', icon:'🏨', kicker:'Conversation 3', title:'Booking a Hotel Room',
+  arTitle:'حجز غرفة فندق',
+  lines:[
+    ["Guest","Hello, I would like to [[reserve|يحجز]] a room for two nights, please."],
+    ["Receptionist","Of course. Let me check what rooms are [[available|متاح]] for those dates."],
+    ["Guest","Thank you. Do you have any rooms with a nice [[view|منظر]]?"],
+    ["Receptionist","Yes, we have a room on the fifth floor with a lovely view of the sea."],
+    ["Guest","That sounds perfect. How much does it cost per night?"],
+    ["Receptionist","It's fifty dollars a night, breakfast included. Would you like help with your [[luggage|أمتعة]]?"],
+    ["Guest","Yes, please, that would be very kind."],
+    ["Receptionist","No problem. Please go to the [[reception|الاستقبال]] desk tomorrow morning if you need anything."]
+  ],
+  vocab:[['reserve','يحجز'],['available','متاح'],['view','منظر'],['luggage','أمتعة'],['reception','الاستقبال']],
+  video:{ id:null, note:"Add a short hotel check-in conversation video here." },
+  questions:[
+    {q:"How many nights does the guest want to stay?", opts:["One night","Two nights","A week","A month"], c:1},
+    {q:"What kind of view does the available room have?", opts:["A view of the mountains","A view of the sea","A view of the car park","No view at all"], c:1},
+    {q:"How much does the room cost per night?", opts:["Fifty dollars","One hundred dollars","Ten dollars","It is free"], c:0},
+    {q:"What is included in the price?", opts:["Dinner","Breakfast","Nothing extra","A car"], c:1},
+    {q:"What does the receptionist offer to help with?", opts:["Cooking","The guest's luggage","Driving the car","Cleaning the room"], c:1}
+  ]
+},
+{
+  id:'c4', type:'conversation', icon:'🎨', kicker:'Conversation 4', title:'Talking About Hobbies',
+  arTitle:'الحديث عن الهوايات',
+  lines:[
+    ["Yara","Hi! What do you usually do in your free time? Do you have a [[hobby|هواية]]?"],
+    ["Karim","Yes, I really [[enjoy|يستمتع]] painting. I try to paint something new every weekend."],
+    ["Yara","That's wonderful! What do you usually paint?"],
+    ["Karim","Mostly nature, like mountains and rivers. It helps me [[relax|يسترخي]] after a busy week."],
+    ["Yara","I understand. On the [[weekend|عطلة نهاية الأسبوع]], I like reading books and going for long walks."],
+    ["Karim","That sounds nice too. What kind of books do you find [[interesting|ممتع/مثير للاهتمام]]?"],
+    ["Yara","I love history books, especially stories about old cities and travellers."],
+    ["Karim","We should visit a museum together sometime. I think you would enjoy it."]
+  ],
+  vocab:[['hobby','هواية'],['enjoy','يستمتع'],['relax','يسترخي'],['weekend','عطلة نهاية الأسبوع'],['interesting','ممتع']],
+  video:{ id:null, note:"Add a short video about hobbies or free-time activities here." },
+  questions:[
+    {q:"What hobby does Karim enjoy?", opts:["Painting","Swimming","Cooking","Dancing"], c:0},
+    {q:"What does Karim usually paint?", opts:["Cars and buildings","Nature, like mountains and rivers","People's faces","Animals only"], c:1},
+    {q:"How does painting help Karim?", opts:["It makes him tired","It helps him relax","It makes him busy","It makes him angry"], c:1},
+    {q:"What does Yara like doing on the weekend?", opts:["Reading books and going for long walks","Playing football","Watching television all day","Cooking dinner for friends"], c:0},
+    {q:"What kind of books does Yara find interesting?", opts:["Cooking books","History books","Science books only","She doesn't like books"], c:1}
+  ]
+}
+];
+
+/* ================= STATE ================= */
+const state = { current:'home', results:{}, videoLinks:{}, chatHistory:[] };
+
+/* ================= RENDER TABS ================= */
+function renderTabs(){
+  const wrap = document.getElementById('tabsScroll');
+  let html = `<div class="tab-btn ${state.current==='home'?'active':''}" data-id="home">
+                <span class="tab-icon">🏠</span> Home</div>`;
+  UNITS.forEach(u=>{
+    const done = state.results[u.id];
+    html += `<div class="tab-btn ${state.current===u.id?'active':''}" data-id="${u.id}">
+        <span class="tab-icon">${u.icon}</span> ${u.title}
+        ${done? '<span class="tab-stamp">✓</span>':''}
+      </div>`;
+  });
+  html += `<div class="tab-btn ${state.current==='vocab'?'active':''}" data-id="vocab">
+              <span class="tab-icon">📖</span> Vocabulary Bank</div>`;
+  html += `<div class="tab-btn ${state.current==='assistant'?'active':''}" data-id="assistant">
+              <span class="tab-icon">🧑‍🏫</span> Smart Assistant</div>`;
+  wrap.innerHTML = html;
+  wrap.querySelectorAll('.tab-btn').forEach(btn=>{
+    btn.addEventListener('click', ()=>{ state.current = btn.dataset.id; render(); window.scrollTo({top:0, behavior:'smooth'}); });
+  });
+}
+
+/* ================= SPEECH + POPUP ================= */
+function speakAndShow(el){
+  const en = el.dataset.en, ar = el.dataset.ar;
+  document.getElementById('popupEn').textContent = en;
+  document.getElementById('popupAr').textContent = ar;
+  const pop = document.getElementById('popup');
+  const rect = el.getBoundingClientRect();
+  pop.style.left = Math.max(10, rect.left) + 'px';
+  pop.style.top = (rect.top - 64 + window.scrollY) + 'px';
+  pop.style.display = 'block';
+  clearTimeout(window._popTimer);
+  window._popTimer = setTimeout(()=>{ pop.style.display='none'; }, 2600);
+
+  document.querySelectorAll('.vocab-word.playing').forEach(x=>x.classList.remove('playing'));
+  el.classList.add('playing');
+
+  if('speechSynthesis' in window){
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(en);
+    u.lang = 'en-US';
+    u.rate = 0.85;
+    u.onend = ()=> el.classList.remove('playing');
+    window.speechSynthesis.speak(u);
+  }
+}
+function attachVocabHandlers(container){
+  container.querySelectorAll('.vocab-word').forEach(el=>{
+    el.addEventListener('click', ()=> speakAndShow(el));
+  });
+}
+
+/* ================= RENDER HOME ================= */
+function renderHome(){
+  const doneCount = Object.keys(state.results).length;
+  document.getElementById('progressCount').textContent = doneCount + ' / 8';
+  let stamps = UNITS.map(u=>{
+    const r = state.results[u.id];
+    return `<div class="stamp-slot ${r?'done':''}" data-id="${u.id}">
+      <span class="ic">${u.icon}</span>
+      <div class="lbl">${u.title}</div>
+      ${r? `<div class="score">${r.score}/${r.total} ✓</div>` : '<div class="score" style="color:#a99a6b;">Not started</div>'}
+    </div>`;
+  }).join('');
+
+  return `
+  <div class="home-card">
+    <div class="eyebrow" style="color:var(--sky-deep); font-weight:800; letter-spacing:.1em; text-transform:uppercase; font-size:12px;">Your Passport</div>
+    <h2>Welcome to your world tour of English 🌍</h2>
+    <p class="lead">Collect a stamp for every reading and conversation you complete. Tap any coloured word inside a lesson to hear it spoken aloud and see its Arabic meaning. Each lesson also has a small video corner.<br>
+    <span class="ar">اضغط على أي وحدة من الوحدات الثمانية أدناه لبدء الدرس، واجمع ختمًا لكل درس تُنهيه. كل درس يحتوي أيضًا على ركن صغير للفيديو.</span></p>
+    <div class="stamp-grid">${stamps}</div>
+    <div class="video-box" style="margin-top:22px;">
+      <b>🎥 More free listening practice</b>
+      <p style="margin:8px 0 0; color:#45536b; font-size:14px;">For extra listening practice at your own pace, the BBC Learning English channel has hundreds of free short videos.</p>
+      <div class="video-controls">
+        <a class="searchlink" href="https://www.youtube.com/@bbclearningenglish" target="_blank" rel="noopener">Open BBC Learning English on YouTube →</a>
+      </div>
+    </div>
+  </div>`;
+}
+
+/* ================= RENDER VOCAB BANK ================= */
+function renderVocabBank(){
+  let all = [];
+  UNITS.forEach(u=> u.vocab.forEach(v=> all.push(v)));
+  let chips = all.map(v=>`<div class="vocab-chip vocab-word" data-en="${v[0]}" data-ar="${v[1]}">
+      <div class="w">${v[0]}</div><div class="a ar">${v[1]}</div>
+    </div>`).join('');
+  return `<div class="unit">
+    <div class="unit-head"><div class="badge">📖</div>
+      <div><div class="kicker">Full word list</div><h2>Vocabulary Bank</h2>
+      <div class="ar-title ar">كل كلمات الدرس في مكان واحد — اضغط لسماع النطق والمعنى</div></div>
+    </div>
+    <div class="vocab-list">${chips}</div>
+  </div>`;
+}
+
+/* ================= SMART ASSISTANT ================= */
+function speakPlainWord(word){
+  if(!word) return;
+  if('speechSynthesis' in window){
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(word);
+    u.lang = 'en-US';
+    u.rate = 0.85;
+    window.speechSynthesis.speak(u);
+  }
+}
+
+function renderAssistant(){
+  const chatHtml = state.chatHistory.length
+    ? state.chatHistory.map(m=>`<div class="bubble ${m.role}">${m.text}</div>`).join('')
+    : `<div class="chat-empty">اسأل عن معنى أي كلمة أو طريقة استخدامها في جملة، وهيرد عليك المساعد فورًا 🧑‍🏫<br>Ask about the meaning or use of any word, and get an instant answer.</div>`;
+
+  return `<div class="unit">
+    <div class="unit-head">
+      <div class="badge">🧑‍🏫</div>
+      <div>
+        <div class="kicker">Personal Assistant</div>
+        <h2>Smart Assistant</h2>
+        <div class="ar-title ar">اسأل عن معنى كلمة أو طريقة نطقها، وهيساعدك المساعد الذكي فورًا</div>
+      </div>
+    </div>
+
+    <div class="assist-tool">
+      <label>🔊 Hear how any word is pronounced — اكتب أي كلمة إنجليزية لسماع نطقها</label>
+      <div class="row">
+        <input type="text" id="pronounceInput" placeholder="e.g. difficult, souvenir, luggage…">
+        <button id="pronounceBtn">Play sound</button>
+      </div>
+    </div>
+
+    <div class="chat-window" id="chatWindow">${chatHtml}</div>
+    <div class="chat-suggestions">
+      <button data-q="ايه معنى كلمة flexible؟">ايه معنى كلمة flexible؟</button>
+      <button data-q="ازاي انطق كلمة luggage صح؟">ازاي انطق luggage؟</button>
+      <button data-q="اديني جملة بسيطة فيها كلمة relax">جملة فيها relax</button>
+    </div>
+    <div class="chat-input-row">
+      <input type="text" id="chatInput" placeholder="اكتب سؤالك هنا… (بالعربي أو الإنجليزي)">
+      <button id="chatSendBtn">إرسال</button>
+    </div>
+  </div>`;
+}
+
+async function sendChatMessage(text){
+  if(!text || !text.trim()) return;
+  state.chatHistory.push({role:'user', text: escapeHtml(text)});
+  state.chatHistory.push({role:'assistant loading', text:'...جاري الرد'});
+  renderChatOnly();
+
+  try{
+    const response = await fetch("https://api.anthropic.com/v1/messages", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        model: "claude-sonnet-4-6",
+        max_tokens: 400,
+        system: "You are a warm, encouraging personal English-learning assistant inside 'Mr Mostafa Nasar Learning', a B1-level course for an Arabic-speaking student in Egypt. The student will ask about the meaning of a word, how to pronounce it, or how to use it in a sentence. Always reply in a friendly mix of simple English and Arabic (Egyptian-friendly). Keep answers short: 2-4 sentences maximum. If asked for a meaning, give the Arabic translation and one simple B1-level example sentence. If asked about pronunciation, describe it simply in words (the app has a separate button for audio) — do not claim to play sound yourself. Never use markdown formatting like asterisks or headers, just plain friendly text.",
+        messages: [{ role: "user", content: text }]
+      })
+    });
+    const data = await response.json();
+    const reply = (data.content || []).map(b => b.type === 'text' ? b.text : '').join('\n').trim() || "معلش، مقدرتش أجاوب دلوقتي، حاول تاني.";
+    state.chatHistory.pop();
+    state.chatHistory.push({role:'assistant', text: escapeHtml(reply)});
+  } catch(err){
+    state.chatHistory.pop();
+    state.chatHistory.push({role:'assistant', text: "حصل خطأ في الاتصال، حاول تاني بعد شوية 🙏"});
+  }
+  renderChatOnly();
+}
+
+function escapeHtml(s){
+  const d = document.createElement('div');
+  d.textContent = s;
+  return d.innerHTML.replace(/\n/g,'<br>');
+}
+
+function renderChatOnly(){
+  const win = document.getElementById('chatWindow');
+  if(!win) return;
+  win.innerHTML = state.chatHistory.length
+    ? state.chatHistory.map(m=>`<div class="bubble ${m.role}">${m.text}</div>`).join('')
+    : `<div class="chat-empty">اسأل عن معنى أي كلمة أو طريقة استخدامها في جملة 🧑‍🏫</div>`;
+  win.scrollTop = win.scrollHeight;
+}
+
+/* ================= VIDEO BOX ================= */
+function renderVideoBox(u){
+  const id = state.videoLinks[u.id] || u.video.id;
+  const inner = id
+    ? `<div class="video-frame-wrap"><iframe src="https://www.youtube-nocookie.com/embed/${id}" title="Lesson video" allowfullscreen loading="lazy"></iframe></div>`
+    : `<div class="video-frame-wrap"><div class="video-empty"><span class="ic">🎬</span><span>No video added yet<br><span class="ar" style="font-size:12.5px;">لم تتم إضافة فيديو بعد</span></span></div></div>`;
+  const searchQuery = encodeURIComponent(u.title + ' English lesson B1');
+  return `<div class="video-box" data-unit="${u.id}">
+    ${inner}
+    <div class="video-controls">
+      <input type="text" placeholder="Paste a YouTube link here…" id="videoInput-${u.id}">
+      <button data-set="${u.id}">Add video</button>
+      <a class="searchlink" href="https://www.youtube.com/results?search_query=${searchQuery}" target="_blank" rel="noopener">Search YouTube for this topic →</a>
+    </div>
+    <div class="video-note">${u.video.note}</div>
+  </div>`;
+}
+
+/* ================= RENDER UNIT ================= */
+function renderUnit(u){
+  const isConv = u.type === 'conversation';
+  let bodyHtml = isConv
+    ? u.lines.map(l=>`<div class="line"><span class="speaker">${l[0]}:</span><span>${md(l[1])}</span></div>`).join('')
+    : u.paragraphs.map(p=>`<p>${md(p)}</p>`).join('');
+
+  const vocabHtml = u.vocab.map(v=>`<div class="vocab-chip vocab-word" data-en="${v[0]}" data-ar="${v[1]}">
+      <div class="w">${v[0]}</div><div class="a ar">${v[1]}</div>
+    </div>`).join('');
+
+  const qHtml = u.questions.map((q,qi)=>{
+    const opts = q.opts.map((o,oi)=>`
+      <label class="opt" data-qi="${qi}" data-oi="${oi}">
+        <input type="radio" name="q${qi}" value="${oi}"> <span>${o}</span>
+      </label>`).join('');
+    return `<div class="q-item" data-qi="${qi}">
+        <div class="q-text">${qi+1}. ${q.q}</div>
+        ${opts}
+      </div>`;
+  }).join('');
+
+  const idx = UNITS.findIndex(x=>x.id===u.id);
+  const prev = UNITS[idx-1], next = UNITS[idx+1];
+
+  return `<div class="unit">
+    <div class="unit-head ${isConv?'conv':''}">
+      <div class="badge">${u.icon}</div>
+      <div>
+        <div class="kicker">${u.kicker} · ${isConv?'Conversation':'Reading'}</div>
+        <h2>${u.title}</h2>
+        <div class="ar-title ar">${u.arTitle}</div>
+      </div>
+    </div>
+    <div class="hint-bar">🔊 <span>Tap any <b style="color:var(--coral-deep)">coloured word</b> to hear it and see its Arabic meaning.</span></div>
+    <div class="passage">${bodyHtml}</div>
+
+    <div class="section-title"><span class="dot"></span>Key Vocabulary</div>
+    <div class="vocab-list">${vocabHtml}</div>
+
+    <div class="section-title"><span class="dot"></span>Video corner</div>
+    <div id="videoBoxHolder">${renderVideoBox(u)}</div>
+
+    <div class="section-title"><span class="dot"></span>Quiz — check your understanding</div>
+    <div class="quiz" id="quizArea">${qHtml}</div>
+    <button class="check-btn" id="checkBtn">Check my answers</button>
+    <div class="result-banner" id="resultBanner"></div>
+
+    <div class="nav-footer">
+      <button class="foot-btn" ${prev?'':'disabled style="visibility:hidden"'} id="prevBtn">← ${prev? prev.title : ''}</button>
+      <button class="foot-btn" ${next?'':'disabled style="visibility:hidden"'} id="nextBtn">${next? next.title : ''} →</button>
+    </div>
+  </div>`;
+}
+
+/* ================= MAIN RENDER ================= */
+function render(){
+  renderTabs();
+  const main = document.getElementById('mainArea');
+  if(state.current === 'home'){
+    main.innerHTML = renderHome();
+    main.querySelectorAll('.stamp-slot').forEach(s=>{
+      s.addEventListener('click', ()=>{ state.current = s.dataset.id; render(); window.scrollTo({top:0,behavior:'smooth'}); });
+    });
+    return;
+  }
+  if(state.current === 'vocab'){
+    main.innerHTML = renderVocabBank();
+    attachVocabHandlers(main);
+    return;
+  }
+  if(state.current === 'assistant'){
+    main.innerHTML = renderAssistant();
+    const pronBtn = document.getElementById('pronounceBtn');
+    const pronInput = document.getElementById('pronounceInput');
+    pronBtn.addEventListener('click', ()=> speakPlainWord(pronInput.value));
+    pronInput.addEventListener('keydown', e=>{ if(e.key==='Enter') speakPlainWord(pronInput.value); });
+
+    const sendBtn = document.getElementById('chatSendBtn');
+    const chatInput = document.getElementById('chatInput');
+    const doSend = ()=>{ const v = chatInput.value; chatInput.value=''; sendChatMessage(v); };
+    sendBtn.addEventListener('click', doSend);
+    chatInput.addEventListener('keydown', e=>{ if(e.key==='Enter') doSend(); });
+    main.querySelectorAll('.chat-suggestions button').forEach(b=>{
+      b.addEventListener('click', ()=> sendChatMessage(b.dataset.q));
+    });
+    return;
+  }
+  const u = UNITS.find(x=>x.id===state.current);
+  if(!u){ state.current='home'; render(); return; }
+  main.innerHTML = renderUnit(u);
+  attachVocabHandlers(main);
+
+  const addBtn = main.querySelector(`button[data-set="${u.id}"]`);
+  if(addBtn){
+    addBtn.addEventListener('click', ()=>{
+      const input = document.getElementById('videoInput-'+u.id);
+      const id = extractYouTubeId(input.value);
+      if(id){
+        state.videoLinks[u.id] = id;
+        document.getElementById('videoBoxHolder').innerHTML = renderVideoBox(u);
+        const newBtn = main.querySelector(`button[data-set="${u.id}"]`);
+        newBtn.addEventListener('click', addBtn._handler || (()=>{}));
+      } else {
+        input.style.borderColor = 'var(--red-no)';
+        input.placeholder = "Couldn't read that link — try pasting the full YouTube URL";
+      }
+    });
+  }
+
+  main.querySelectorAll('.opt').forEach(o=>{
+    o.addEventListener('click', ()=>{
+      const qi = o.dataset.qi;
+      main.querySelectorAll(`.opt[data-qi="${qi}"]`).forEach(x=>x.querySelector('input').checked = (x===o));
+    });
+  });
+
+  document.getElementById('checkBtn').addEventListener('click', ()=>{
+    let score = 0;
+    u.questions.forEach((q,qi)=>{
+      const opts = main.querySelectorAll(`.opt[data-qi="${qi}"]`);
+      let chosen = -1;
+      opts.forEach((o,oi)=>{ if(o.querySelector('input').checked) chosen = oi; });
+      opts.forEach((o,oi)=>{
+        o.classList.remove('correct','wrong');
+        if(oi === q.c) o.classList.add('correct');
+        else if(oi === chosen) o.classList.add('wrong');
+      });
+      if(chosen === q.c) score++;
+    });
+    state.results[u.id] = { score, total: u.questions.length };
+    const banner = document.getElementById('resultBanner');
+    banner.classList.add('show');
+    banner.classList.remove('good','mid','low');
+    const pct = score / u.questions.length;
+    let msg;
+    if(pct === 1){ banner.classList.add('good'); msg = `🎉 Perfect! ${score}/${u.questions.length} — passport stamp earned!`; }
+    else if(pct >= 0.6){ banner.classList.add('mid'); msg = `👍 Good job — ${score}/${u.questions.length}. Review the passage and try again for a perfect score.`; }
+    else { banner.classList.add('low'); msg = `📖 ${score}/${u.questions.length} — re-read the passage above, then try once more.`; }
+    banner.textContent = msg;
+    renderTabs();
+  });
+
+  const prevBtn = document.getElementById('prevBtn');
+  const nextBtn = document.getElementById('nextBtn');
+  const idx = UNITS.findIndex(x=>x.id===u.id);
+  if(prevBtn && UNITS[idx-1]) prevBtn.addEventListener('click', ()=>{ state.current = UNITS[idx-1].id; render(); window.scrollTo({top:0,behavior:'smooth'}); });
+  if(nextBtn && UNITS[idx+1]) nextBtn.addEventListener('click', ()=>{ state.current = UNITS[idx+1].id; render(); window.scrollTo({top:0,behavior:'smooth'}); });
+}
+
+render();
+</script>
+</body>
+</html>
